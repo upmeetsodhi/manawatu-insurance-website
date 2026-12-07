@@ -1,4 +1,4 @@
-name: Publish concept preview
+name: Publish Manawatu Insurance site
 
 on:
   push:
@@ -27,17 +27,47 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
-        env:
-          GITHUB_PAGES_PREVIEW: '1'
-      - name: Verify preview safeguards
+      - name: Select release mode
         run: |
-          grep -q 'noindex,nofollow' dist/index.html
-          grep -q 'Disallow: /' dist/robots.txt
+          mode="$(cat SITE_MODE)"
+          case "$mode" in
+            preview)
+              echo 'GITHUB_PAGES_PREVIEW=1' >> "$GITHUB_ENV"
+              echo 'SITE_MODE=preview' >> "$GITHUB_ENV"
+              ;;
+            live)
+              echo 'SITE_MODE=live' >> "$GITHUB_ENV"
+              echo 'VITE_MANAWATU_LIVE=1' >> "$GITHUB_ENV"
+              echo 'VITE_ENQUIRY_PROVIDER=formspree' >> "$GITHUB_ENV"
+              echo 'VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/mjyrvdba' >> "$GITHUB_ENV"
+              echo 'MANAWATU_LIVE_DOMAIN=1' >> "$GITHUB_ENV"
+              echo 'MANAWATU_ENQUIRIES_VERIFIED=1' >> "$GITHUB_ENV"
+              ;;
+            *)
+              echo 'SITE_MODE must be preview or live' >&2
+              exit 1
+              ;;
+          esac
+      - run: npm run build
+      - name: Verify release safeguards
+        run: |
+          if [ "$SITE_MODE" = preview ]; then
+            grep -q 'noindex,nofollow' dist/index.html
+            grep -q 'Disallow: /' dist/robots.txt
+            grep -q 'DEMONSTRATION ONLY' dist/contact/index.html
+            ! grep -q 'https://formspree.io/f/mjyrvdba' dist/contact/index.html
+          else
+            grep -q 'index,follow' dist/index.html
+            grep -q 'Allow: /' dist/robots.txt
+            grep -q 'https://formspree.io/f/mjyrvdba' dist/contact/index.html
+            ! grep -q 'PRIVATE DESIGN CONCEPT' dist/index.html
+            ! grep -q 'DEMONSTRATION ONLY' dist/contact/index.html
+          fi
           test -f dist/about/index.html
           test -f dist/services/index.html
           test -f dist/contact/index.html
           test -f dist/disclosure/index.html
+          test -f dist/sitemap.xml
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
         with:

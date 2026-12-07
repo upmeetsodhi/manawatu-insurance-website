@@ -1,6 +1,6 @@
 # Manawatu Insurance website launch checklist
 
-This repository currently builds a **preview**. The preview is marked `noindex` and its enquiry form does not send or save details. Do not point the live domain at it.
+This repository currently builds a **preview** while `SITE_MODE` is `preview`. The preview is marked `noindex` and its enquiry form does not send or save details. Do not point the live domain at it. The workflow reads `SITE_MODE` on each publish so later site edits keep the selected release mode.
 
 ## Prepared
 
@@ -16,11 +16,11 @@ This repository currently builds a **preview**. The preview is marked `noindex` 
 
 1. Use the Formspree form **Manawatu Insurance website enquiries**, endpoint `https://formspree.io/f/mjyrvdba`, with the verified notification recipient `admin@manawatuinsurance.co.nz`. Keep the Formspree account under business control. Enter the endpoint as `VITE_FORMSPREE_ENDPOINT` for a live build. The preview remains a demonstration form.
 2. Desktop and mobile-width end-to-end delivery checks passed on 7 December 2026: both tests reached Formspree and the admin Inbox. `MANAWATU_ENQUIRIES_VERIFIED=1` may now be used for a controlled live-domain build. The first real-domain submission still needs a post-cutover check. Keep the phone/email fallback available.
-3. John has approved the disclosure copy. The linked John, Shane, Kayne and joint statements opened as viewable PDFs in a clean browser without a Microsoft sign-in on 24 November 2026. Review the newly added Formspree privacy wording before launch.
+3. John has approved the disclosure copy. The linked John, Shane, Kayne and joint statements opened as viewable PDFs in a clean browser without a Microsoft sign-in on 24 November 2026; an anonymous browser check was repeated for John's statement on 7 December. Review the newly added Formspree privacy wording before launch.
 4. Remove the concept banner, demo wording, and old-site link. Keep the live build blocked until the preceding checks pass.
 5. The GitHub repository and preview are in Upmeet's account for now. Arrange transfer to business control later if desired.
-6. Verify GitHub-hosted pages, HTTPS, custom domain, redirects from old paths, and the form on the staging URL before the DNS cutover. Preserve Microsoft 365 mail DNS records.
+6. Switch `SITE_MODE` to `live`, check the live GitHub Actions build, then configure the custom domain in GitHub Pages before the domain administrator changes DNS. Verify GitHub-hosted pages, HTTPS, redirects from old paths, and the form immediately after the cutover. Preserve Microsoft 365 mail DNS records.
 7. Recheck titles, metadata, canonical URLs, sitemap, robots rules, analytics, and Search Console. Submit the sitemap after launch and monitor crawl/indexing and enquiries.
 8. Keep the old WebCanny site and DNS rollback details available during the launch window.
 
-The build is intentionally blocked when `MANAWATU_LIVE_DOMAIN=1` unless `VITE_MANAWATU_LIVE=1`, `VITE_ENQUIRY_PROVIDER=formspree`, a valid `VITE_FORMSPREE_ENDPOINT`, and `MANAWATU_ENQUIRIES_VERIFIED=1` are supplied. The final variable is a guard, not proof: use it only after the checks above are recorded. The preview workflow deliberately continues to publish `noindex` demo pages.
+The build is intentionally blocked when `MANAWATU_LIVE_DOMAIN=1` unless `VITE_MANAWATU_LIVE=1`, `VITE_ENQUIRY_PROVIDER=formspree`, a valid `VITE_FORMSPREE_ENDPOINT`, and `MANAWATU_ENQUIRIES_VERIFIED=1` are supplied. The final variable is a guard, not proof: use it only after the checks above are recorded. The workflow publishes `noindex` demo pages in `preview` mode and the verified Formspree build in `live` mode.
