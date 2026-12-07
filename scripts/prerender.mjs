@@ -34,6 +34,10 @@ try{
   html=html.replace(/<title>[^<]*<\/title>/,`<title>${escape(meta.title)}</title>`);
   html=html.replace(/<meta name="description" content="[^"]*"\s*\/>/,`<meta name="description" content="${escape(meta.description)}"/>`);
   html=html.replace(/<meta name="robots" content="[^"]*"\s*\/>/,`<meta name="robots" content="${live?'index,follow':'noindex,nofollow'}"/>`);
+  if(live){
+   const social=`<meta property="og:type" content="website"/><meta property="og:site_name" content="Manawatu Insurance"/><meta property="og:locale" content="en_NZ"/><meta property="og:title" content="${escape(meta.title)}"/><meta property="og:description" content="${escape(meta.description)}"/><meta property="og:url" content="${base}${meta.path}"/><meta property="og:image" content="${base}/images/landscape-wind.webp"/><meta property="og:image:width" content="1915"/><meta property="og:image:height" content="821"/><meta property="og:image:alt" content="Illustrative Manawatū landscape with distant wind turbines"/><meta name="twitter:card" content="summary_large_image"/>`;
+   html=html.replace('</head>',`${social}</head>`);
+  }
   const structuredData={
    '@context':'https://schema.org',
    '@type':'WebPage',
@@ -51,7 +55,7 @@ try{
   await mkdir(directory,{recursive:true});
   await writeFile(join(directory,'index.html'),html);
  }
- const urls=Object.values(routes).filter(x=>x.path!=='/sitemap/').map(x=>`  <url><loc>${base}${x.path}</loc></url>`).join('\n');
+ const urls=Object.values(routes).map(x=>`  <url><loc>${base}${x.path}</loc></url>`).join('\n');
  await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
  await writeFile('dist/robots.txt',live?`User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n');
 }finally{await server.close()}
