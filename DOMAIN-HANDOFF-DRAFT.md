@@ -1,6 +1,6 @@
 # Manawatu Insurance domain handoff — draft, do not apply yet
 
-This is a website-only change plan. **Do not change DNS yet.** The enquiry has reached the admin Inbox from desktop and mobile tests. The disclosure PDFs have opened without Microsoft sign-in. The remaining release steps are the final business review, switching the repository to live mode, and adding the custom domain in GitHub Pages before the domain administrator changes DNS.
+This is a website-only change plan. **Do not change DNS until the live GitHub Pages deployment has passed.** The enquiry has reached the admin Inbox from desktop and mobile tests. The disclosure PDFs have opened without Microsoft sign-in. The repository is set to live mode and `www.manawatuinsurance.co.nz` has been saved as the GitHub Pages custom domain. The current domain still serves the old website until the domain administrator changes its website records.
 
 ## Current public DNS snapshot (7 December 2026, NZ time)
 
@@ -14,11 +14,10 @@ The current MX, SPF, DKIM, DMARC, Microsoft verification and other mail-related 
 
 ## Proposed website records at cutover
 
-1. Complete the final business review of the site and Formspree privacy wording. In the repository, change `SITE_MODE` from `preview` to `live`, publish it, and confirm the GitHub Pages build succeeds.
-2. In the GitHub repository's **Settings → Pages**, add `www.manawatuinsurance.co.nz` as its custom domain **before DNS changes**. Confirm the generated `CNAME` file and published site. The old domain must still point at WebCanny at this point.
-3. Ask the domain administrator to replace the root-domain (`@`) website A answer with these four GitHub Pages A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-4. Ask the domain administrator to replace the `www` website A record with a CNAME to `upmeetsodhi.github.io` (without the repository name).
-5. Enable HTTPS in GitHub Pages once its DNS and certificate checks pass. Confirm root redirects to `www` and both versions serve the new site.
+1. Confirm the live GitHub Pages build succeeds. The custom domain `www.manawatuinsurance.co.nz` is already saved in the repository's **Settings → Pages**. Because deployment uses a custom GitHub Actions workflow, GitHub does not create or require a `CNAME` file.
+2. Ask the domain administrator to replace the root-domain (`@`) website A answer with these four GitHub Pages A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+3. Ask the domain administrator to replace the `www` website A record with a CNAME to `upmeetsodhi.github.io` (without the repository name).
+4. Enable HTTPS in GitHub Pages once its DNS and certificate checks pass. Confirm root redirects to `www` and both versions serve the new site.
 
 GitHub documents these record values and recommends adding the custom domain in Pages before changing DNS: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 
@@ -33,4 +32,4 @@ GitHub documents these record values and recommends adding the custom domain in 
 
 ## Current hold
 
-The public GitHub preview remains `noindex` with a demo form while `SITE_MODE` is `preview`. Do not send the DNS records to be applied until the live build and custom-domain configuration are complete. The old WebCanny site and mail DNS are unchanged. After cutover, leave the old hosting available until the HTTPS, SEO, route and enquiry checks pass; roll the website A/CNAME records back to the recorded old answers if the new site fails.
+The old WebCanny site and mail DNS are unchanged. After cutover, leave the old hosting available until the HTTPS, SEO, route and enquiry checks pass; roll the website A/CNAME records back to the recorded old answers if the new site fails. GitHub may take time to issue the custom-domain HTTPS certificate after the DNS change.

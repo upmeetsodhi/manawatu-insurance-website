@@ -1,6 +1,6 @@
 # Manawatu Insurance website launch checklist
 
-This repository currently builds a **preview** while `SITE_MODE` is `preview`. The preview is marked `noindex` and its enquiry form does not send or save details. Do not point the live domain at it. The workflow reads `SITE_MODE` on each publish so later site edits keep the selected release mode.
+This repository is configured for the **live** build while `SITE_MODE` is `live`. The workflow reads `SITE_MODE` on each publish so later site edits keep the selected release mode. The old domain still points to its existing website until the domain administrator changes website DNS records.
 
 ## Prepared
 
