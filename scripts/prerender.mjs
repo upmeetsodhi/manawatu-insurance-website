@@ -6,11 +6,11 @@ import React from 'react';
 
 const base='https://www.manawatuinsurance.co.nz';
 const live=process.env.MANAWATU_LIVE_DOMAIN==='1';
-if(live && (process.env.VITE_MANAWATU_LIVE!=='1'||process.env.VITE_ENQUIRY_PROVIDER!=='microsoft_forms')){
- throw new Error('Live build blocked: live copy and Microsoft Forms must be enabled.');
+if(live && (process.env.VITE_MANAWATU_LIVE!=='1'||process.env.VITE_ENQUIRY_PROVIDER!=='formspree')){
+ throw new Error('Live build blocked: live copy and Formspree must be enabled.');
 }
-if(live && !/^https:\/\/(?:forms\.office\.com|forms\.microsoft\.com)\/.+\bembed=true\b/.test(process.env.VITE_MICROSOFT_FORM_URL||'')){
- throw new Error('Live build blocked: the Microsoft Forms embed URL is required.');
+if(live && !/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(process.env.VITE_FORMSPREE_ENDPOINT||'')){
+ throw new Error('Live build blocked: a Formspree form endpoint is required.');
 }
 if(live && process.env.MANAWATU_ENQUIRIES_VERIFIED!=='1'){
  throw new Error('Live build blocked: enquiry delivery to the admin mailbox has not been verified.');
