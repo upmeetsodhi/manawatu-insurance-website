@@ -9,11 +9,12 @@ This repository currently builds a **preview**. The preview is marked `noindex` 
 - Existing topical coverage carried into the services page; adviser statements and joint statement linked from the site.
 - Mobile layouts checked at 390 px width; no horizontal overflow in the five key pages.
 - Preview build check runs in GitHub Actions after the repository is created.
+- Formspree accepted a website form test and recorded it in its Inbox on 7 December 2026. The admin mailbox owner confirmed that the latest notification reached the Outlook Inbox after marking the sender as not junk.
 
 ## Before a live-domain build
 
 1. Use the Formspree form **Manawatu Insurance website enquiries**, endpoint `https://formspree.io/f/mjyrvdba`, with the verified notification recipient `admin@manawatuinsurance.co.nz`. Keep the Formspree account under business control. Enter the endpoint as `VITE_FORMSPREE_ENDPOINT` for a live build. The preview remains a demonstration form.
-2. Submit fresh test enquiries from desktop and mobile. Verify that both responses appear in Formspree's Submissions dashboard and that the matching notification emails reach the admin mailbox with all fields. Keep the phone/email fallback available. Do not set `MANAWATU_ENQUIRIES_VERIFIED=1` before these checks pass.
+2. The desktop end-to-end delivery check passed on 7 December 2026: the test reached Formspree and the admin Inbox. Complete a fresh mobile submission on the live-domain staging build and verify its matching email. Keep the phone/email fallback available. Do not set `MANAWATU_ENQUIRIES_VERIFIED=1` for deployment until this final check passes.
 3. John has approved the disclosure copy. The linked John, Shane, Kayne and joint statements opened as viewable PDFs in a clean browser without a Microsoft sign-in on 24 November 2026. Review the newly added Formspree privacy wording before launch.
 4. Remove the concept banner, demo wording, and old-site link. Keep the live build blocked until the preceding checks pass.
 5. The GitHub repository and preview are in Upmeet's account for now. Arrange transfer to business control later if desired.
